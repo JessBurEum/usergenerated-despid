@@ -4,7 +4,7 @@
 - If your support coordinator has approved you for 'restricted' access to Destine Data Lake resources, you will need to provide your DESP ID when requesting access to those resources. This project will show you how to retrieve your DESP ID using the destinelab library and your Destine Platform credentials.
 
 
-## Version 1.14rc4
+## Version 1.14
 
 ### Installation
 
@@ -13,11 +13,11 @@ To install the destinelab library, you can use pip (with or without uv):
 ```bash 
 
 # This works with pip 
-pip install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ destinelab==1.14rc4
+pip install destinelab==1.14
 
 
 # with uv we need to specify the index strategy to avoid uv trying to find the package in the main pypi index first and failing
-uv pip install --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ --index-strategy unsafe-best-match destinelab==1.14rc4
+uv pip install destinelab==1.14
 
 
 ```
@@ -35,8 +35,18 @@ alternatively the following should work using the requirements.txt file included
 
 ```bash
 
-# or using requirements.txt file
-uv pip install --index-strategy unsafe-best-match -r requirements.txt
+# PIP: or using requirements.txt file
+pip install -r requirements.txt
+
+# PIP: or to upgrade if you already have the dependencies installed
+pip install -r requirements.txt --upgrade
+
+# UV: or using requirements.txt file
+uv pip install -r requirements.txt
+
+# UV: or to upgrade if you already have the dependencies installed
+uv pip install -r requirements.txt --upgrade
+
 
 ```
 
