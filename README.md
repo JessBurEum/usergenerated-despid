@@ -9,6 +9,7 @@
 ### Installation
 
 To install the destinelab library, you can use pip (with or without uv):
+- Python version 3.8 or higher is required.
 
 ```bash 
 
