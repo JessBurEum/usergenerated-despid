@@ -85,7 +85,22 @@ if not password:
 handler = AuthHandler(username, password)
 dedl_access_token = handler.get_token()
 
-# This will decode the desp access token (token from Destine Platform) and return the payload, which contains the sub claim (DESP ID that we need to request 'restricted' access)
+# Demonstrate get_decoded_token utility method on the handler, which can be used outside of the main flow to decode any token (e.g. for debugging or inspection purposes)
 decoded_desp_access_token = handler.get_decoded_token(handler.desp_access_token)
+decoded_dedl_access_token = handler.get_decoded_token(dedl_access_token)
+
+
+print("\n\n------------------------------------------------------\n\n")
+
+print(
+    f"Decoded DESP access token using AuthHandler utility method: {json.dumps(decoded_desp_access_token, indent=2, sort_keys=True)}"
+)
+
+print("\n\n------------------------------------------------------\n\n")
+
+print(
+    f"Decoded DEDL access token using AuthHandler utility method: {json.dumps(decoded_dedl_access_token, indent=2, sort_keys=True)}"
+)
+
 
 ```
